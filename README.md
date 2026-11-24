@@ -1,6 +1,7 @@
 # OpenVideoGenerator MCP Server
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/zsthimself/open-video-generator-mcp)
+[![zsthimself/open-video-generator-mcp MCP server](https://glama.ai/mcp/servers/zsthimself/open-video-generator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsthimself/open-video-generator-mcp)
 
 Official Model Context Protocol (MCP) server and zero-dependency stdio bridge for [OpenVideoGenerator](https://openvideogenerator.com) — generate cinematic AI videos across **Kling AI**, **MiniMax Hailuo**, **Luma Dream Machine**, and **Tencent Hunyuan Video** directly from Cursor, Claude Desktop, Claude Code, and autonomous agents.
 
