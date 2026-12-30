@@ -1,7 +1,7 @@
 {
   "name": "open-video-generator-mcp",
-  "version": "1.0.0",
-  "description": "Official MCP server and stdio bridge for OpenVideoGenerator — generate AI videos across Kling, MiniMax, Luma, and Hunyuan, poll render jobs, and search curated prompt blueprints.",
+  "version": "1.1.0",
+  "description": "Official MCP server and stdio bridge for OpenVideoGenerator: 11 live video engines + 5 live image engines, key-free read-only discovery tools (engine catalog, credit cost estimator, pricing overview, prompt blueprints) and Bearer-authenticated async video generation.",
   "type": "module",
   "bin": {
     "open-video-generator-mcp": "./bin/cli.mjs"
@@ -16,15 +16,24 @@
     "model-context-protocol",
     "ai-video",
     "video-generation",
+    "ai-image",
+    "kling",
     "kling-ai",
+    "seedance",
+    "veo",
     "minimax",
     "luma",
-    "hunyuan",
+    "wan",
+    "happywan",
+    "muse-video",
+    "nano-banana",
+    "seedream",
+    "flux-kontext",
     "openvideogenerator"
   ],
   "author": "OpenVideoGenerator (https://openvideogenerator.com)",
   "license": "MIT",
-  "homepage": "https://openvideogenerator.com/settings/apikeys",
+  "homepage": "https://openvideogenerator.com/developers/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/zsthimself/open-video-generator-mcp.git"

@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zsthimself/open-video-generator-mcp",
   "title": "OpenVideoGenerator MCP Server",
-  "description": "AI video generation MCP server for Kling, MiniMax, Luma & Hunyuan with prompt blueprints.",
-  "websiteUrl": "https://openvideogenerator.com",
+  "description": "11 video + 5 image engines: key-free pricing/prompt tools & Bearer async video generation.",
+  "websiteUrl": "https://openvideogenerator.com/developers/mcp",
   "repository": {
     "url": "https://github.com/zsthimself/open-video-generator-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -16,8 +16,20 @@
       "headers": [
         {
           "name": "Authorization",
-          "description": "Bearer API key (format: Bearer sk_...) from https://openvideogenerator.com/settings/apikeys",
-          "isRequired": true,
+          "description": "Optional for read-only discovery tools (list_supported_engines, estimate_credit_cost, search_prompt_blueprints, get_pricing_overview). Required (Bearer sk_...) for generate_video, get_video_status, get_user_balance.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://openvideogenerator.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional for read-only discovery tools (list_supported_engines, estimate_credit_cost, search_prompt_blueprints, get_pricing_overview). Required (Bearer sk_...) for generate_video, get_video_status, get_user_balance.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

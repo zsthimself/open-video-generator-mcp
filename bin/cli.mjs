@@ -2,10 +2,18 @@
 /**
  * Stdio-to-Streamable-HTTP MCP bridge for OpenVideoGenerator (/api/mcp).
  * Zero external dependencies — works directly on Node.js 18+.
+ *
+ * v1.1.0: OPENVIDEO_API_KEY is optional. Without a key the bridge still forwards
+ * JSON-RPC untouched (initialize, tools/list, and the 4 key-free read-only
+ * discovery tools: list_supported_engines, estimate_credit_cost,
+ * search_prompt_blueprints, get_pricing_overview). When OPENVIDEO_API_KEY is set
+ * it is sent as `Authorization: Bearer ...`, unlocking generate_video,
+ * get_video_status and get_user_balance.
  */
 
 import readline from 'node:readline';
 
+const VERSION = '1.1.0';
 const DEFAULT_ENDPOINT = 'https://openvideogenerator.com/api/mcp';
 const endpoint = (process.env.OPENVIDEO_MCP_URL || DEFAULT_ENDPOINT).trim();
 const apiKey = (process.env.OPENVIDEO_API_KEY || '').trim();
@@ -37,9 +45,10 @@ async function runCheck() {
 }
 
 if (process.argv.includes('--help') || process.argv.includes('-h')) {
-  console.log(`open-video-generator-mcp v1.0.0
+  console.log(`open-video-generator-mcp v${VERSION}
 
 Usage:
+  open-video-generator-mcp                    # key-free read-only discovery
   OPENVIDEO_API_KEY=sk_... open-video-generator-mcp
 
 Options:
@@ -48,14 +57,18 @@ Options:
   --help     Show this help message
 
 Environment:
-  OPENVIDEO_API_KEY  API key from https://openvideogenerator.com/settings/apikeys
+  OPENVIDEO_API_KEY  Optional. Required (sk_...) only for generate_video, get_video_status
+                     and get_user_balance. Create one at https://openvideogenerator.com/settings/apikeys
   OPENVIDEO_MCP_URL  Override endpoint (default: ${DEFAULT_ENDPOINT})
+
+Key-free read-only tools (no OPENVIDEO_API_KEY needed):
+  list_supported_engines, estimate_credit_cost, search_prompt_blueprints, get_pricing_overview
 `);
   process.exit(0);
 }
 
 if (process.argv.includes('--version') || process.argv.includes('-v')) {
-  console.log('1.0.0');
+  console.log(VERSION);
   process.exit(0);
 }
 
@@ -83,20 +96,13 @@ if (process.argv.includes('--check')) {
       return;
     }
 
-    if (!apiKey) {
-      writeError(
-        msg.id,
-        -32002,
-        'Missing OPENVIDEO_API_KEY environment variable. Create one at https://openvideogenerator.com/settings/apikeys'
-      );
-      return;
-    }
-
     const headers = {
       'Content-Type': 'application/json',
       Accept: 'application/json, text/event-stream',
-      Authorization: `Bearer ${apiKey}`,
     };
+    if (apiKey) {
+      headers.Authorization = `Bearer ${apiKey}`;
+    }
     if (sessionId) {
       headers['Mcp-Session-Id'] = sessionId;
     }
