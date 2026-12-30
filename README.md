@@ -2,6 +2,8 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/zsthimself/open-video-generator-mcp)
 [![zsthimself/open-video-generator-mcp MCP server](https://glama.ai/mcp/servers/zsthimself/open-video-generator-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zsthimself/open-video-generator-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zsthimself-open-video-generator-mcp-31302535/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zsthimself-open-video-generator-mcp-31302535)
+
 
 Official Model Context Protocol (MCP) server and zero-dependency stdio bridge for [OpenVideoGenerator](https://openvideogenerator.com) — a multi-engine AI video & image studio with **11 live video engines** and **5 live image engines** under one shared credit wallet.
 
